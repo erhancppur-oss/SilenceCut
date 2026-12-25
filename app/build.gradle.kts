@@ -30,8 +30,8 @@ android {
         applicationId = "com.maximasoft.silencecut"
         minSdk = 29 // Ogg/Opus (WhatsApp voice notes) in MediaExtractor + MediaStore RELATIVE_PATH
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.0.1"
     }
 
     // Starts in the phone's language; also listed in Android 13+ "App languages".
@@ -112,6 +112,9 @@ dependencies {
 
     implementation(libs.play.services.ads)
     implementation(libs.ump)
+    // Play flags the old androidx.fragment 1.1.0 / work 2.7.0 that play-services-ads pulls in
+    implementation(libs.fragment)
+    implementation(libs.work.runtime)
 
     testImplementation(libs.junit)
 }
